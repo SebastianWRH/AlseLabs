@@ -247,9 +247,13 @@
     </div>
     <div class="request-panel">
       <div class="request-bar"><span class="request-dot" aria-hidden="true"></span><span>nueva_solicitud</span><span aria-hidden="true">[01]</span></div>
-      <form id="request-form" class="request-form" action="https://shipmyform.com/to/alselabspe@gmail.com" method="POST" aria-labelledby="request-title">
-        <input type="hidden" name="_subject" value="Nueva solicitud de proyecto · AlSe Labs">
-        <div class="form-trap" aria-hidden="true"><label for="request-website">Deja este campo vacío</label><input id="request-website" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <form id="request-form" class="request-form" action="https://api.web3forms.com/submit" method="POST" aria-labelledby="request-title">
+        <!-- Clave pública de Web3Forms creada para alselabspe@gmail.com. -->
+        <input type="hidden" name="access_key" value="">
+        <input type="hidden" name="subject" value="Nueva solicitud de proyecto · AlSe Labs">
+        <input type="hidden" name="from_name" value="AlSe Labs · Solicitudes web">
+        <input type="hidden" name="redirect" value="https://web3forms.com/success">
+        <div class="form-trap" aria-hidden="true"><label for="request-website">Deja este campo sin marcar</label><input id="request-website" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
         <div class="request-heading"><h3 id="request-title">Cuéntanos tu idea.</h3><p>Los campos con <span aria-hidden="true">*</span> son obligatorios.</p></div>
         <div class="form-grid">
           <div class="form-field">
@@ -289,7 +293,7 @@
             <small id="message-hint" class="field-hint">Cuéntanos un poco más: al menos 20 caracteres.</small>
           </div>
         </div>
-        <p class="form-privacy">Usaremos tus datos solo para responder a tu solicitud. El envío se procesa con <a href="https://shipmyform.com/privacy" target="_blank" rel="noopener noreferrer">ShipMyForm</a>.</p>
+        <p class="form-privacy">Usaremos tus datos solo para responder a tu solicitud. El envío se procesa con <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms</a>.</p>
         <button class="btn request-submit" type="submit"><span class="submit-label">Enviar solicitud</span><span class="submit-arrow" aria-hidden="true">↗</span><span class="submit-spinner" aria-hidden="true"></span></button>
         <div id="request-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" hidden></div>
         <noscript><p class="field-hint">Al enviar, continuarás a la página de confirmación para completar tu solicitud.</p></noscript>

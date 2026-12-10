@@ -21,7 +21,7 @@ const PROJECTS=[
   document.getElementById('projTrack').innerHTML=html+html;
 })();
 
-// ShipMyForm recibe las solicitudes sin exponer credenciales de correo en el sitio.
+// Web3Forms identifica al destinatario mediante una clave pública asociada a su correo.
 (function(){
   const form = document.getElementById('request-form');
   if (!form) return;
@@ -38,10 +38,7 @@ const PROJECTS=[
     });
   });
 
-  // El envío HTML nativo sigue disponible si el navegador no admite estas APIs.
-  if (!window.fetch || !window.AbortController || !window.FormData) return;
-
-  const textFields = form.querySelectorAll('input:not([type="hidden"]), textarea');
+  const textFields = form.querySelectorAll('input:not([type="hidden"]):not([type="checkbox"]), textarea');
   textFields.forEach(function(field){
     field.addEventListener('input', function(){ field.setCustomValidity(''); });
   });
@@ -60,6 +57,12 @@ const PROJECTS=[
   }
 
   form.addEventListener('submit', async function(event){
+    if (!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(form.elements.namedItem('access_key').value.trim())) {
+      event.preventDefault();
+      showStatus('error', 'El envío no está disponible por ahora. Conservamos los datos de tu solicitud.');
+      return;
+    }
+    if (!window.fetch || !window.AbortController || !window.FormData) return;
     event.preventDefault();
     if (sending) return;
 
@@ -70,11 +73,12 @@ const PROJECTS=[
         ? 'Escribe al menos ' + field.minLength + ' caracteres.' : '');
     });
     if (!form.reportValidity()) return;
-    if (form.elements.namedItem('_gotcha').value) return;
+    if (form.elements.namedItem('botcheck').checked) return;
 
     const payload = new FormData(form);
-    payload.set('_subject', 'Nueva solicitud · ' + payload.get('Servicio') + ' · AlSe Labs');
-    payload.set('_replyto', payload.get('email'));
+    payload.delete('redirect');
+    payload.set('subject', 'Nueva solicitud · ' + payload.get('Servicio') + ' · AlSe Labs');
+    payload.set('replyto', payload.get('email'));
     payload.set('Origen', window.location.href);
 
     sending = true;
@@ -94,7 +98,7 @@ const PROJECTS=[
         signal:controller.signal
       });
       const result = await response.json();
-      if (!response.ok || result.ok !== true) {
+      if (!response.ok || result.success !== true) {
         throw new Error('El servicio no confirmó el envío.');
       }
       form.reset();
