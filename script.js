@@ -2,12 +2,8 @@
    title (nombre), tag (tipo: Landing, Tienda, Agente de IA...), url (enlace al proyecto) e img (captura, ruta o URL).
    Los que tienen url vacía se muestran como "Próximamente" y no son clicables. */
 const PROJECTS=[
-  {title:"Proyecto 1",tag:"Landing page",url:"",img:""},
-  {title:"Proyecto 2",tag:"Tienda online",url:"",img:""},
-  {title:"Proyecto 3",tag:"Agente de IA",url:"",img:""},
-  {title:"Proyecto 4",tag:"Sitio web",url:"",img:""},
-  {title:"Proyecto 5",tag:"Sistema a medida",url:"",img:""},
-  {title:"Proyecto 6",tag:"Automatización",url:"",img:""}
+  {title:"PartidoYA",tag:"Plataforma deportiva",url:"https://partidoya.pro/",img:"assets/projects/partidoya.jpg"},
+  {title:"Cristina Quiñones",tag:"Sitio web · Marca personal",url:"https://www.cristinaquinones.com/",img:"assets/projects/cristina-quinones.jpg"}
 ];
 (function(){
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
