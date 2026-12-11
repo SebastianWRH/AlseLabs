@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AlSe Labs</title>
-<meta name="claude:search" content="Sitio de AlSe Labs, un equipo de dos estudiantes de sistemas de Lima que crea agentes de IA, software a medida, sistemas, automatizaciones, sitios web, landings y tiendas online para negocios. Tema negro azulado con acento cian eléctrico, cuadrícula animada, titular con palabras que rotan y una ventana de terminal que simula un agente respondiendo por WhatsApp.">
+<meta name="description" content="AlSe Labs: páginas web, tiendas online, software a medida, automatizaciones y agentes de inteligencia artificial para negocios. Lima, Perú.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
 </head>
 <body>
 
@@ -43,15 +44,29 @@
         <span class="chip">Contacto <b>directo</b> con nosotros</span>
       </div>
     </div>
-    <aside class="term" aria-label="Ejemplo de un agente de IA atendiendo por WhatsApp">
-      <div class="bar"><i></i><i></i><i></i><span>agente_whatsapp.ejemplo</span></div>
-      <div class="body">
-        <div class="msg u"><small>Cliente</small><p>Hola, ¿atienden hoy? ¿Cómo reservo una cita?</p></div>
-        <div class="msg ai"><small>Agente IA</small><p>¡Hola! Sí, hoy atendemos hasta las 8 p. m. Te muestro los horarios libres y te dejo la cita reservada.</p></div>
-        <div class="msg u"><small>Cliente</small><p>Perfecto, a las 6 p. m.</p></div>
-        <div class="msg ai"><small>Agente IA</small><p>Listo, quedó confirmada. Le aviso al equipo.<span class="cur"></span></p></div>
+    <aside class="term assistant" id="assistant" aria-labelledby="assistant-title">
+      <div class="bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span id="assistant-title">alselabs.assistant</span><button id="assistant-reset" class="assistant-reset" type="button" title="Reiniciar conversación" aria-label="Reiniciar conversación">↺</button></div>
+      <div class="assistant-presence"><span id="assistant-dot" aria-hidden="true"></span><span id="assistant-availability" role="status">Comprobando disponibilidad…</span><span>Asesor IA</span></div>
+      <div id="assistant-history" class="assistant-history" role="region" aria-label="Historial de la conversación" tabindex="0" aria-busy="false">
+        <article class="assistant-message assistant-message-ai"><span class="assistant-speaker">AlSe · IA</span><p>¡Hola! Soy el asistente inteligente de AlSe Labs. Puedo ayudarte a encontrar la solución tecnológica ideal para tu negocio. ¿Qué tienes en mente?</p></article>
       </div>
-      <div class="note">Ejemplo ilustrativo de cómo puede responder un agente.</div>
+      <div id="assistant-suggestions" class="assistant-suggestions" aria-label="Ideas para empezar">
+        <button type="button" disabled>Quiero crear una página web.</button>
+        <button type="button" disabled>Quiero automatizar mi negocio.</button>
+        <button type="button" disabled>Necesito un agente de IA.</button>
+        <button type="button" disabled>Quiero cotizar un proyecto.</button>
+      </div>
+      <div id="assistant-feedback" class="assistant-feedback" role="status" aria-live="polite" aria-atomic="true"><span id="assistant-feedback-text">No compartas contraseñas ni datos sensibles.</span><button id="assistant-retry" type="button" hidden>Reintentar conexión</button></div>
+      <div id="assistant-verification" class="assistant-verification"></div>
+      <form id="assistant-form" class="assistant-form">
+        <label class="sr-only" for="assistant-input">Tu consulta para el asistente de AlSe Labs</label>
+        <textarea id="assistant-input" rows="2" maxlength="1800" placeholder="Cuéntame qué necesita tu negocio…" aria-describedby="assistant-privacy assistant-counter" disabled required></textarea>
+        <button id="assistant-send" type="submit" aria-label="Enviar consulta" title="Enviar consulta" disabled>↑</button>
+      </form>
+      <div class="assistant-meta"><span id="assistant-counter">0 / 1800</span><span>Enter envía · Mayús + Enter: nueva línea</span></div>
+      <div class="assistant-footer"><p id="assistant-privacy">IA de Google Gemini. Historial temporal en esta pestaña; bórralo con ↺. No compartas datos sensibles.</p><button id="assistant-handoff" type="button">Hablar con el equipo ↗</button></div>
+      <p class="sr-only" id="assistant-announcement" aria-live="polite" aria-atomic="true"></p>
+      <noscript><p class="note">Activa JavaScript para conversar con el asistente. Puedes contactarnos por el formulario o WhatsApp.</p></noscript>
     </aside>
   </div>
 </section>
@@ -311,5 +326,15 @@
 </a>
 
 <script src="script.js"></script>
+<script type="module" src="assistant.js"></script>
+<dialog id="assistant-review" class="assistant-review" aria-labelledby="assistant-review-title">
+  <form method="dialog"><button class="assistant-review-close" aria-label="Cerrar resumen" title="Cerrar" type="submit">×</button></form>
+  <p class="eyebrow">Contacto directo</p><h2 id="assistant-review-title">Tu proyecto, en tus palabras.</h2>
+  <p>Este resumen reúne tus mensajes. Revísalo y edítalo antes de abrir WhatsApp. Tu nombre y contacto son voluntarios y se usarán para responder a tu solicitud.</p>
+  <label for="assistant-summary">Mensaje para Gabriel y Sebastián</label>
+  <textarea id="assistant-summary" rows="8" maxlength="3000"></textarea>
+  <a id="assistant-whatsapp" class="btn" href="https://wa.me/51987179034" target="_blank" rel="noopener noreferrer">Revisar en WhatsApp ↗</a>
+  <p class="assistant-review-note">Aún no se ha enviado nada. Tú confirmas el envío en WhatsApp.</p>
+</dialog>
 </body>
 </html>

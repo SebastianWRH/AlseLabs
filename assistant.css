@@ -1,0 +1,54 @@
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.assistant{height:620px;min-width:0;display:flex;flex-direction:column;position:relative;scroll-margin-top:96px}
+.assistant button,.assistant textarea,.assistant-review textarea{font-family:var(--body)}
+.assistant .bar{flex:none;min-height:44px}
+.assistant .bar span{font-size:12px;letter-spacing:.02em}
+.assistant-reset{display:grid;place-items:center;background:none;color:var(--muted);border:0;border-left:1px solid var(--line);margin-left:7px;padding:0 0 0 12px;min-width:34px;min-height:28px;font-size:23px;cursor:pointer}
+.assistant-reset:hover{color:var(--accent)}
+.assistant-presence{display:flex;gap:8px;align-items:center;min-height:38px;padding:8px 16px;border-bottom:1px solid var(--line);font:10.5px var(--mono);color:var(--muted);flex:none}
+.assistant-presence>span:last-child{margin-left:auto;color:var(--muted);white-space:nowrap}
+#assistant-dot{width:6px;height:6px;border-radius:50%;background:#f3bd69;flex:none}
+.assistant[data-available="true"] #assistant-dot{background:var(--accent);box-shadow:0 0 10px var(--glow)}
+.assistant-history{flex:1;min-height:60px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:18px 16px;display:flex;flex-direction:column;gap:16px;overflow-wrap:anywhere}
+.assistant-message{font:12.5px/1.7 var(--mono);flex:none;max-width:96%;animation:assistant-in .2s ease-out both}
+.assistant-speaker{display:block;font:10px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:5px}
+.assistant-message p{white-space:pre-wrap;margin:0}
+.assistant-message-user{align-self:flex-end;background:#0b1a2e;border:1px solid var(--line);border-radius:9px 9px 0 9px;padding:10px 12px}
+.assistant-message-user .assistant-speaker{color:var(--muted)}
+.assistant-message-partial{border-left:2px solid #f3bd69;padding-left:10px}
+.assistant-suggestions{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0 16px 10px;flex:none}
+.assistant-suggestions[hidden]{display:none}
+.assistant-suggestions button{min-height:40px;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);font-size:11px;line-height:1.45;cursor:pointer;transition:border-color .15s,background .15s}
+.assistant-suggestions button:hover:enabled{border-color:var(--accent);background:#0c2136}
+.assistant button:disabled{opacity:.5;cursor:not-allowed}
+.assistant-feedback{flex:none;padding:0 16px 8px;font-size:11px;line-height:1.5;color:var(--muted);min-height:24px;overflow-wrap:anywhere}
+.assistant-feedback[data-error="true"]{color:#ffd0b4}
+.assistant-feedback button{border:0;background:none;padding:3px 0;color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-size:11px;cursor:pointer;display:block}
+.assistant-feedback button[hidden]{display:none}
+.assistant-verification{flex:none;padding:0 16px}
+.assistant-form{flex:none;display:flex;gap:8px;margin:0 16px;border:1px solid #28415e;background:var(--bg);border-radius:9px;padding:8px;align-items:flex-end}
+.assistant-form:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--glow)}
+.assistant-form textarea{display:block;resize:none;min-width:0;flex:1;height:44px;max-height:44px;background:transparent;border:0;outline:none;color:var(--ink);font-size:14px;line-height:1.5;padding:2px 4px}
+.assistant-form textarea::placeholder{color:var(--muted);font-size:12px}
+.assistant-form textarea:focus-visible{outline:none}
+.assistant-form button{width:34px;height:34px;flex:none;border:0;border-radius:7px;background:var(--accent);color:var(--accent-ink);font-size:23px;cursor:pointer}
+.assistant-meta{display:flex;justify-content:space-between;gap:8px;padding:5px 18px 8px;flex:none;color:var(--muted);font:9px/1.5 var(--mono)}
+.assistant-footer{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--line);flex:none}
+.assistant-footer p{font-size:9.5px;line-height:1.5;color:var(--muted);flex:1;margin:0}
+.assistant-footer button{border:1px solid var(--line);border-radius:6px;padding:8px;background:transparent;color:var(--accent);font:10px/1.4 var(--mono);cursor:pointer;max-width:130px}
+.assistant-footer button:hover{border-color:var(--accent)}
+.assistant-typing{display:flex;gap:4px;align-items:center;height:22px}
+.assistant-typing span{height:5px;width:5px;background:var(--accent);border-radius:50%;animation:assistant-dot 1s ease-in-out infinite}
+.assistant-typing span:nth-child(2){animation-delay:.15s}.assistant-typing span:nth-child(3){animation-delay:.3s}
+@keyframes assistant-dot{50%{opacity:.3;transform:translateY(-3px)}}
+@keyframes assistant-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.assistant-review{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:16px;max-width:560px;width:calc(100% - 32px);max-height:85dvh;overflow-y:auto;padding:28px;box-shadow:0 25px 100px #0009}
+.assistant-review::backdrop{background:#02050cbb;backdrop-filter:blur(5px)}
+.assistant-review h2{font-size:30px;margin:10px 0 16px}
+.assistant-review>p:not(.eyebrow){font-size:13px;color:var(--muted);line-height:1.7;margin:12px 0}
+.assistant-review-close{position:absolute;right:12px;top:8px;border:0;background:none;color:var(--muted);font-size:28px;cursor:pointer;padding:4px 10px}
+.assistant-review label{display:block;margin-top:20px;font-size:12px}
+.assistant-review textarea{width:100%;resize:vertical;min-height:160px;max-height:40vh;background:var(--bg);color:var(--ink);border:1px solid #28415e;border-radius:8px;padding:12px;margin:8px 0 16px;font-size:14px;line-height:1.6}
+.assistant-review .btn{width:100%;text-align:center}
+@media(max-width:560px){.assistant{height:600px}.assistant-form textarea,.assistant-review textarea{font-size:16px}.assistant-meta{font-size:8px}.assistant-footer{gap:8px}.assistant-suggestions{gap:6px}.assistant-review{padding:24px 18px}}
+@media(prefers-reduced-motion:reduce){.assistant *{animation:none!important;scroll-behavior:auto!important}}

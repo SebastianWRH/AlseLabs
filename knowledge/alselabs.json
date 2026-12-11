@@ -1,0 +1,53 @@
+{
+  "updated": "2026-12-11",
+  "company": {
+    "name": "AlSe Labs",
+    "location": "Lima, Perú; trabajo online",
+    "description": "Equipo de dos amigos estudiantes de sistemas que diseña y programa directamente los proyectos, sin intermediarios.",
+    "founders": [
+      { "name": "Gabriel Aldo Zavala Arteaga", "studies": "Ciencias de la Computación, UPC, octavo ciclo", "responsibilities": "Webs, landings, tiendas online y agentes de IA", "linkedin": "https://www.linkedin.com/in/gabriel-aldo-zavala-arteaga-795621272/" },
+      { "name": "Sebastián Wenceslao Rodríguez Horna", "studies": "Ingeniería de Sistemas, Universidad de Lima, octavo ciclo", "responsibilities": "Software a medida, sistemas y automatización", "linkedin": null }
+    ]
+  },
+  "services": [
+    { "name": "Landing page", "description": "Una página enfocada en escribir, reservar o comprar; rápida y lista para campañas.", "startingPricePEN": 450, "includes": ["Diseño a medida y para celular", "Botón a WhatsApp", "Una página enfocada en una acción"], "publishedTimeframe": "Pocos días, sujeto al alcance" },
+    { "name": "Sitio web", "description": "Presencia profesional con servicios, ubicación y contacto, preparada para Google.", "startingPricePEN": 800, "includes": ["Hasta 5 secciones o páginas", "Diseño a medida y para celular", "Un mes de ajustes incluido"], "publishedTimeframe": "Una o dos semanas, sujeto al alcance" },
+    { "name": "Tienda online", "description": "Venta de productos por internet.", "startingPricePEN": 1500, "includes": ["Catálogo, carrito y pasarela de pago", "Panel para productos", "Diseño a medida de la marca", "Capacitación"], "publishedTimeframe": null },
+    { "name": "Plataformas y MVPs", "description": "Primera versión funcional de una idea de producto o startup para probar con usuarios reales.", "startingPricePEN": null },
+    { "name": "Agentes de IA", "description": "Asistentes en WhatsApp o web que responden preguntas, toman datos, agendan y derivan casos importantes. El negocio define qué pueden responder; atención 24/7 según el proyecto contratado.", "startingPricePEN": null },
+    { "name": "Automatización", "description": "Formularios, avisos, reportes y tareas repetitivas que dejan de hacerse a mano.", "startingPricePEN": null },
+    { "name": "Software a medida", "description": "Sistemas internos y portales: inventario, citas, pedidos, paneles y reportes adaptados al negocio.", "startingPricePEN": null },
+    { "name": "Mantenimiento y soporte", "description": "Cambios, mejoras y revisión continua para mantener el funcionamiento.", "startingPricePEN": null }
+  ],
+  "projects": [
+    { "name": "PartidoYA", "type": "Plataforma deportiva", "url": "https://partidoya.pro/" },
+    { "name": "Cristina Quiñones", "type": "Sitio web de marca personal", "url": "https://www.cristinaquinones.com/" }
+  ],
+  "process": [
+    "Diagnóstico: entender el negocio, sus clientes y las tareas que consumen tiempo, mediante formulario o WhatsApp, sin compromiso.",
+    "Propuesta: alcance, plazo y precio por escrito con un boceto antes de empezar.",
+    "Construcción: avances revisables y opiniones antes de la entrega final.",
+    "Entrega y soporte: publicación, explicación de uso y disponibilidad para ajustes según lo acordado."
+  ],
+  "commercialTerms": [
+    "Primera conversación sin costo.",
+    "Precios referenciales desde los montos publicados; el precio final depende del alcance y se confirma por escrito antes de empezar.",
+    "Normalmente se paga la mitad al comenzar y la mitad al entregar. Los medios de pago se acuerdan por WhatsApp.",
+    "Se explica cómo cambiar textos, fotos y precios; también se puede contratar ayuda del equipo.",
+    "Los proyectos a medida requieren cotización; su alcance y plazo se acuerdan por escrito.",
+    "No se publican descuentos ni garantías de ventas, posiciones en Google o tiempos de respuesta del equipo."
+  ],
+  "technologies": {
+    "thisSite": ["HTML", "CSS", "Vanilla JavaScript", "Vercel", "Web3Forms para el formulario de solicitudes"],
+    "assistant": ["Vercel Function con Node.js", "Google Gemini, sujeto a configuración", "Redis REST para límites", "Cloudflare Turnstile"],
+    "otherProjects": "El repositorio no documenta su stack. El equipo confirma tecnologías y proveedores de cada proyecto en la propuesta."
+  },
+  "contact": {
+    "email": "alselabspe@gmail.com",
+    "whatsapp": "51987179034",
+    "otherPublishedWhatsapp": "51963343360",
+    "form": "https://alselabs.vercel.app/#contacto",
+    "note": "Usar preferentemente el número 987 179 034 del botón flotante, solicitado más recientemente por el propietario. El otro número sigue en el enlace de contacto de la página."
+  },
+  "sources": ["index.html: servicios, planes, proceso, fundadores, preguntas frecuentes y contactos", "script.js: proyectos publicados", "Historial del repositorio: número del botón flotante y proveedores del sitio"]
+}
