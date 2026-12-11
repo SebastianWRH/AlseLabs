@@ -66,6 +66,8 @@ Sin la clave de Gemini **o sin Redis/Turnstile**, el estado es **No disponible**
 
 Si `/api/chat` devuelve `403` con `{"error":"origin"}`, comprobar `CHAT_ALLOWED_ORIGINS`. La configuración normaliza barras finales, mayúsculas del dominio y puertos predeterminados, manteniendo una lista exacta de orígenes. No autoriza dominios nuevos ni acepta rutas. El error `verification` corresponde a Turnstile y se trata por separado. Tras corregir una variable, volver a desplegar.
 
+Para Gemini se envía únicamente `maxOutputTokens` dentro de `generationConfig`, conservando los valores predeterminados de muestreo. No se envía `candidateCount`, incompatible con Gemini 3 y 4. Los errores públicos distinguen `provider_auth` (clave), `provider_access` (permisos del proyecto), `provider_model` (modelo/ruta), `provider_setup` (prerrequisitos), `provider_request` (petición), `provider_limit` (cuota), `provider_unavailable` (servicio) y `provider_empty` (sin texto). Solo se leen 16 KB del cuerpo de error de Google y nunca se devuelve ni registra su mensaje crudo.
+
 ## Límites y seguridad
 
 - Solo POST JSON en `/api/chat`; GET en `/api/chat-config`. Lista exacta de orígenes, comprobación de host y rechazo de peticiones cross-site. No se habilita CORS abierto.

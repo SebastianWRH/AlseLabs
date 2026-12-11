@@ -144,13 +144,31 @@ test('Streaming real del adaptador: contexto, Gemini configurable, PII minimizad
   const payload = JSON.parse(gemini.options.body);
   assert.deepEqual(payload.contents.map(m => m.role), ['user', 'model', 'user']); assert.ok(!JSON.stringify(payload.contents).includes('ana@example.com'));
   assert.ok(payload.systemInstruction.parts[0].text.includes('precios DESDE')); assert.equal(payload.generationConfig.maxOutputTokens, 1024);
+  assert.deepEqual(payload.generationConfig, { maxOutputTokens: 1024 });
   for (const secret of [ENV.GEMINI_API_KEY, ENV.UPSTASH_REDIS_REST_TOKEN, ENV.TURNSTILE_SECRET_KEY]) assert.ok(!res.output.includes(secret));
 });
-test('Errores de autenticación/cuota del proveedor no exponen mensajes crudos', async () => {
-  for (const [httpStatus, status, code] of [[401, 502, 'provider_error'], [429, 503, 'provider_limit']]) {
+test('Distingue errores del proveedor sin exponer claves ni mensajes crudos', async () => {
+  for (const [httpStatus, status, code] of [[400, 502, 'provider_request'], [401, 502, 'provider_auth'], [402, 502, 'provider_setup'], [403, 502, 'provider_access'], [404, 502, 'provider_model'], [429, 503, 'provider_limit'], [503, 503, 'provider_unavailable']]) {
     const { res } = await run(request(), { gemini: async () => json({ error: { message: 'secret private debug' } }, httpStatus) });
     assert.equal(res.statusCode, status); assert.deepEqual(res.jsonBody, { error: code }); assert.ok(!res.output.includes('secret private debug'));
   }
+});
+test('Identifica clave inválida y prerrequisitos en errores HTTP 400 de Google', async () => {
+  for (const [error, code] of [[{ status: 'INVALID_ARGUMENT', details: [{ reason: 'API_KEY_INVALID' }] }, 'provider_auth'], [{ status: 'FAILED_PRECONDITION' }, 'provider_setup']]) {
+    const { res } = await run(request(), { gemini: async () => json({ error: { ...error, message: 'private key and prompt' } }, 400) });
+    assert.deepEqual(res.jsonBody, { error: code }); assert.ok(!res.output.includes('private'));
+  }
+});
+test('El diagnóstico de Google acota cuerpos de error y admite errores no JSON', async () => {
+  for (const response of [new Response('upstream html private', { status: 502 }), new Response('x'.repeat(17000), { status: 400 })]) {
+    const { res } = await run(request(), { gemini: async () => response });
+    assert.ok(['provider_unavailable', 'provider_request'].includes(res.jsonBody.error)); assert.ok(res.output.length < 100);
+  }
+});
+test('Recorta espacios accidentales en modelo y clave de Gemini', () => {
+  const config = getConfig({ ...ENV, GEMINI_MODEL: ' gemini-3.5-flash-lite\n', GEMINI_API_KEY: ' server-key\n' });
+  assert.equal(config.model, 'gemini-3.5-flash-lite'); assert.equal(config.apiKey, 'server-key');
+  assert.equal(getConfig({ ...ENV, GEMINI_API_KEY: ' \n ' }).ready, false);
 });
 test('Un stream interrumpido no termina como respuesta completa', async () => {
   const { res } = await run(request(), { gemini: async () => new Response('data: {"candidates":[{"content":{"parts":[{"text":"Respuesta parcial"}]}}]}\n\n', { headers: { 'Content-Type': 'text/event-stream' } }) });
