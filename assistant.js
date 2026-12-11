@@ -17,6 +17,7 @@ function initAssistant() {
   // La derivación usa el número publicado del botón flotante, nunca texto generado por la IA.
   const whatsappBase = document.querySelector('.whatsapp-float')?.href || whatsapp.href;
   const errors = {
+    origin: 'Este dominio no está autorizado para el asistente. El equipo debe revisar CHAT_ALLOWED_ORIGINS en Vercel.',
     unavailable: 'El asistente no está disponible ahora. Puedes hablar directamente con el equipo.',
     timeout: 'La respuesta tardó más de lo esperado. Puedes reintentar tu consulta.',
     rate_limit: 'Alcanzaste el límite temporal de consultas. Espera antes de reintentar o contacta al equipo.',

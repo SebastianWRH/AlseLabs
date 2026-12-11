@@ -45,7 +45,7 @@ En el proyecto **AlseLabs**, abrir **Settings → Environment Variables** y aña
 | `UPSTASH_REDIS_REST_TOKEN` | Token privado REST con permisos de lectura/escritura y EVAL |
 | `TURNSTILE_SITE_KEY` | Clave pública de un widget Managed de Cloudflare Turnstile |
 | `TURNSTILE_SECRET_KEY` | Clave privada del mismo widget |
-| `CHAT_ALLOWED_ORIGINS` | `https://alselabs.vercel.app`; agregar dominios propios completos separados por comas, sin barra final |
+| `CHAT_ALLOWED_ORIGINS` | `https://alselabs.vercel.app`; agregar orígenes completos separados por comas. Se admite una barra final; no rutas, parámetros ni comodines |
 | `CHAT_DAILY_REQUEST_LIMIT` | Opcional: `200` por defecto, máximo permitido `2000` |
 | `CHAT_MAX_OUTPUT_TOKENS` | Opcional: `1024` por defecto, máximo permitido `2048` |
 
@@ -63,6 +63,8 @@ El modelo recomendado se comprobó en el catálogo oficial de Google el 11 de di
 8. Probar reinicio, recuperar una sesión tras recargar y abrir el resumen de WhatsApp. El mensaje debe poder editarse antes de que el visitante lo envíe.
 
 Sin la clave de Gemini **o sin Redis/Turnstile**, el estado es **No disponible** y `/api/chat` devuelve **503**. No se generan respuestas de sustitución. Si las credenciales existen pero son incorrectas, el endpoint devuelve un error seguro y conserva la consulta en la interfaz; no expone el error crudo del proveedor.
+
+Si `/api/chat` devuelve `403` con `{"error":"origin"}`, comprobar `CHAT_ALLOWED_ORIGINS`. La configuración normaliza barras finales, mayúsculas del dominio y puertos predeterminados, manteniendo una lista exacta de orígenes. No autoriza dominios nuevos ni acepta rutas. El error `verification` corresponde a Turnstile y se trata por separado. Tras corregir una variable, volver a desplegar.
 
 ## Límites y seguridad
 
